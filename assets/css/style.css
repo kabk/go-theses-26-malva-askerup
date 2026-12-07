@@ -135,6 +135,148 @@ body.reader .popup-content {
   border: 2px solid black;
 }
 
+
+/* =========================================
+   SLIDESHOW PAGE — black background
+   (only applies to body.slideshow-black)
+   ========================================= */
+
+body.slideshow-black {
+  background-color: black;
+  color: white;
+  overflow: hidden; /* no scroll on this page */
+}
+
+/* slideshow area: equal space above and below = centred */
+body.slideshow-black main.slideshow-page {
+  position: fixed;
+  top: 6rem;
+  bottom: 6rem;   /* keep equal to top */
+  left: 2rem;
+  right: 2rem;
+  width: auto;
+  height: auto;
+  max-width: none;  /* cancel the general main max-width */
+  padding: 0;       /* cancel the general main padding */
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* centre the image inside each slide */
+body.slideshow-black .slide-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- IMAGE SIZES ---------- */
+
+/* normal slide: as big as fits in the area, never cropped */
+body.slideshow-black .slideshow-slide:not(.slide-full) .slide-inner img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+
+/* slide-small: a bit smaller than normal */
+body.slideshow-black .slideshow-slide.slide-small .slide-inner img {
+  width: auto;          /* cancels the old fixed 400px */
+  max-width: 70%;
+  max-height: 70%;
+}
+
+/* slide-big: a bit bigger than normal (less space above/below) */
+body.slideshow-black:has(.slideshow-slide.active.slide-big) main.slideshow-page {
+  top: 4rem;
+  bottom: 4rem;   /* keep equal to top */
+  left: 1rem;
+  right: 1rem;
+}
+
+/* slide-biggest: largest without cropping */
+body.slideshow-black:has(.slideshow-slide.active.slide-biggest) main.slideshow-page {
+  top: 2rem;
+  bottom: 2rem;   /* keep equal to top */
+  left: 0.5rem;
+  right: 0.5rem;
+}
+
+/* slide-full: fills the whole screen — uses your original rules, nothing needed */
+
+/* ---------- BACKGROUND COLOURS PER SLIDE ---------- */
+
+body.slideshow-black:has(.slideshow-slide.active.bg-green) {
+  background-color: #003F11;
+}
+
+body.slideshow-black:has(.slideshow-slide.active.bg-red) {
+  background-color: #C20000;
+}
+
+body.slideshow-black:has(.slideshow-slide.active.bg-purple) {
+  background-color: #442746;
+}
+
+body.slideshow-black:has(.slideshow-slide.active.bg-alto) {
+  background-color: #D9D9D9;
+}
+
+
+
+
+
+/* ---------- OTHER ---------- */
+
+/* no counter */
+body.slideshow-black .slideshow-counter {
+  display: none;
+}
+
+/* title, nav, caption + ornament blend over the slides */
+body.slideshow-black header,
+body.slideshow-black .home-button,
+body.slideshow-black .slideshow-caption {
+  mix-blend-mode: difference;
+}
+
+/* caption: allow up to 7 lines */
+body.slideshow-black .slideshow-caption {
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+}
+
+body.slideshow-black #header-title,
+body.slideshow-black header a,
+body.slideshow-black .corner-nav a,
+body.slideshow-black .slideshow-caption {
+  color: white;
+}
+
+/* ornament image is black, so flip it to white first */
+body.slideshow-black .home-button img {
+  filter: invert(1);
+}
+
+/* POPUP ONLY */
+body.slideshow-black .popup-content {
+  background-color: black;
+  color: white;
+  border: 2px solid white;
+}
+
+body.slideshow-black .popup-content a,
+body.slideshow-black .popup-close {
+  color: white;
+}
+
 /* TYPOGRAPHY */
 
 h1 {
